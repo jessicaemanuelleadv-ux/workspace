@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Work Girl</title>
+  <meta name="theme-color" content="#2a1730">
+  <!-- Pede ao Google e outros buscadores para não listarem o app (quando estiver publicado num site) -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Aplica o tema salvo (claro/escuro) antes de desenhar a página, para a tela não "piscar" -->
+  <script>
+    (function () {
+      var tema = 'claro';
+      try {
+        var salvos = JSON.parse(localStorage.getItem('workgirl-dados') || 'null');
+        tema = salvos && salvos.configuracoes && salvos.configuracoes.tema;
+        if (!tema || tema === 'automatico') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+      } catch (erro) { tema = 'claro'; }
+      document.documentElement.setAttribute('data-tema', tema);
+    })();
+  </script>
+
+  <!-- Fontes (se estiver sem internet, o app usa fontes parecidas do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-espaco="geral">
+
+  <div class="app">
+    <!-- MENU LATERAL (computador) -->
+    <aside class="menu-lateral" aria-label="Menu principal">
+      <div class="marca">
+        <span class="marca-simbolo" aria-hidden="true">W</span>
+        <div>
+          <div class="marca-nome">Work Girl</div>
+          <div class="marca-sub">Escritório &amp; Amoratta</div>
+        </div>
+      </div>
+      <nav id="menu-navegacao" class="menu-navegacao"></nav>
+      <div id="menu-rodape" class="menu-rodape"></div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="area-principal">
+      <header class="barra-topo">
+        <div class="barra-topo-titulo">
+          <p class="barra-topo-data" id="data-de-hoje"></p>
+          <h1 id="titulo-da-tela">Hoje</h1>
+        </div>
+
+        <div class="seletor-espaco" id="seletor-espaco" role="tablist" aria-label="Escolher espaço">
+          <button type="button" role="tab" data-espaco="geral">Visão geral</button>
+          <button type="button" role="tab" data-espaco="escritorio">Escritório</button>
+          <button type="button" role="tab" data-espaco="amoratta">Amoratta</button>
+        </div>
+
+        <div class="barra-topo-acoes">
+          <button type="button" class="botao-icone" id="botao-discreto"></button>
+          <button type="button" class="botao-icone" id="botao-tema"></button>
+        </div>
+      </header>
+
+      <!-- Aqui cada tela é desenhada pelo app.js -->
+      <main id="conteudo" class="conteudo" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- BARRA INFERIOR (celular) -->
+  <nav id="barra-inferior" class="barra-inferior" aria-label="Menu"></nav>
+
+  <!-- PAINEL "MAIS" (celular) -->
+  <div id="folha-mais" class="folha-mais" hidden>
+    <div class="folha-fundo" data-fechar-folha></div>
+    <div class="folha-painel" role="dialog" aria-modal="true" aria-label="Todas as telas">
+      <div class="folha-alca"></div>
+      <div id="folha-conteudo"></div>
+    </div>
+  </div>
+
+  <!-- Avisos rápidos (ex.: "Salvo!") -->
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px">O Work Girl precisa do JavaScript ativado no navegador.</p>
+  </noscript>
+
+  <!-- Scripts comuns (sem módulos), carregados nesta ordem -->
+  <script src="js/utilidades.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/hoje.js"></script>
+  <script src="js/tarefas.js"></script>
+  <script src="js/diario.js"></script>
+  <script src="js/escritorio.js"></script>
+  <script src="js/prazos.js"></script>
+  <script src="js/amoratta.js"></script>
+  <script src="js/planejamento.js"></script>
+  <script src="js/financeiro.js"></script>
+  <script src="js/metas.js"></script>
+  <script src="js/configuracoes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
